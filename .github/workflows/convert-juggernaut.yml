@@ -1,0 +1,37 @@
+name: Convert Juggernaut SD1.5 for S23 Ultra NPU
+
+on:
+  workflow_dispatch:
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free up runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h
+
+      - name: Download npuforge PC kit
+        run: |
+          wget -q --show-progress https://huggingface.co
+          unzip -q npuforge-pc-kit-1.zip
+
+      - name: Download Juggernaut Reborn (SD 1.5)
+        run: |
+          wget -q --show-progress https://huggingface.co
+
+      - name: Convert checkpoint for Snapdragon 8 Gen 2 (v73)
+        run: |
+          mkdir -p exports
+          ./npuforge-pc-kit-1/npuforge-pc convert juggernaut_reborn.safetensors \
+            --target v73 \
+            --clip-skip 2 \
+            --out exports/
+
+      - name: Upload compiled NPU model ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: juggernaut-reborn-s23u-npu
+          path: exports/*.zip
+          retention-days: 7
