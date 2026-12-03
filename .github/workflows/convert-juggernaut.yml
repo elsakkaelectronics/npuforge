@@ -14,12 +14,12 @@ jobs:
 
       - name: Download npuforge PC kit
         run: |
-          wget -q --show-progress https://huggingface.co/AbrahamPJ/npuforge-pc-kit/blob/main/npuforge-pc-kit-1.zip
+          wget -q --show-progress https://huggingface.co/AbrahamPJ/npuforge-pc-kit/resolve/main/npuforge-pc-kit-1.zip
           unzip -q npuforge-pc-kit-1.zip
 
       - name: Download Juggernaut Reborn (SD 1.5)
         run: |
-          wget -q --show-progress https://huggingface.co/KamCastle/jugg/blob/main/juggernaut_reborn.safetensors
+          wget -q --show-progress https://huggingface.co/KamCastle/jugg/resolve/main/juggernaut_reborn.safetensors
 
       - name: Convert checkpoint for Snapdragon 8 Gen 2 (v73)
         run: |
